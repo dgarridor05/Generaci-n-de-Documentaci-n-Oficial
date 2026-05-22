@@ -1,0 +1,54 @@
+<div class="ninja-container">
+  <div class="form-panel">
+    <h2>Centro de Mando Shinobi</h2>
+    <form [formGroup]="misionForm">
+      <div class="form-group">
+        <label for="codigo">Código de Misión</label>
+        <input id="codigo" type="text" formControlName="codigo" placeholder="MSN-001">
+        <span class="error" *ngIf="misionForm.get('codigo')?.invalid && misionForm.get('codigo')?.touched">
+          Formato inválido (Ej: MSN-001)
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="rango">Rango de la Misión</label>
+        <select id="rango" formControlName="rango">
+          <option value="S">Clase S (Mortal)</option>
+          <option value="A">Clase A (Peligro Alto)</option>
+          <option value="B">Clase B (Peligro Medio)</option>
+          <option value="C">Clase C (Misión Estándar)</option>
+          <option value="D">Clase D (Rastreo/Recuperación)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="encargado">Ninja Encargado</label>
+        <input id="encargado" type="text" formControlName="encargado" placeholder="Nombre completo">
+        <span class="error" *ngIf="misionForm.get('encargado')?.invalid && misionForm.get('encargado')?.touched">
+          Nombre muy corto.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="objetivo">Descripción del Objetivo</label>
+        <textarea id="objetivo" rows="10" formControlName="objetivo" placeholder="Describa la misión en detalle..."></textarea>
+        <span class="error" *ngIf="misionForm.get('objetivo')?.invalid && misionForm.get('objetivo')?.touched">
+          Mínimo 10 caracteres.
+        </span>
+      </div>
+
+      <button type="button" class="btn-download" (click)="generarPDF('download')" [disabled]="misionForm.invalid">
+        Generar y Descargar Pergamino
+      </button>
+    </form>
+  </div>
+
+  <div class="preview-panel">
+    <div class="preview-header">
+      <h3>Previsualización en Directo</h3>
+    </div>
+    <div class="iframe-container">
+      <iframe *ngIf="previewUrl" [src]="previewUrl" width="100%" height="100%"></iframe>
+    </div>
+  </div>
+</div>
